@@ -28,7 +28,6 @@ function [Rho_Gas, V_Gas, K_Gas] = gasBatzleWang(T, P, G)
 %
 % Written by Filipe Borges in August 2025
 
-
 arguments (Input)
     T (:,:) double {mustBeFinite}  % °C
     P (:,:) double {mustBeFinite}  % MPa
