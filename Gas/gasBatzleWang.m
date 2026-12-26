@@ -28,6 +28,7 @@ function [Rho_Gas, V_Gas, K_Gas] = gasBatzleWang(T, P, G)
 %
 % Written by Filipe Borges in August 2025
 
+
 arguments (Input)
     T (:,:) double {mustBeFinite}  % °C
     P (:,:) double {mustBeFinite}  % MPa
@@ -90,11 +91,12 @@ Rho_Gas = (M .* P) ./ (Z .* R_MPa .* T_a);   % kg/m^3
 
 % ----------------------------------------------------------
 % Eq. (11b): Approximation for adiabatic index γ0 (dimensionless)
-% γ0 ≈ 0.85 + 0.56/(P_pr + 2) + 27.1/(T_pr + 3.5)^2 − 8 * exp[ −0.65 (P_pr + 1) ]
-% (Form consistent with the printed equation.)
+% Batzle & Wang (1992), doi:10.1190/1.1443207, Eq. (11b).
+% All three terms below use pseudoreduced pressure.
+% The 0.56 and 8 in E and dE_dPpr above belong to Eq. (10c).
 % ----------------------------------------------------------
-gamma0 = 0.85 + 0.56 ./ (P_pr + 2) + 27.1 ./ (T_pr + 3.5).^2 ...
-         - 8 .* exp(-0.65 .* (P_pr + 1));
+gamma0 = 0.85 + 5.6 ./ (P_pr + 2) + 27.1 ./ (P_pr + 3.5).^2 ...
+         - 8.7 .* exp(-0.65 .* (P_pr + 1));
 
 % ----------------------------------------------------------
 % Eq. (11a): Adiabatic bulk modulus
